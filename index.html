@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<script>
+let username = prompt("What is your name?");
+
+let entryCount = 0;
+let total = 0;
+
+function calcGasAvg() {
+    while (true) {
+        
+        let input = prompt("Enter your week's gas total. Enter -1 when you are done.");
+
+    
+        if (input === null) {
+            break;
+        }
+
+        let weeklyGas = Number(input);
+
+        if (weeklyGas === -1) {
+            break;
+        }
+
+        if (!isNaN(weeklyGas)) {
+            total += weeklyGas;
+            entryCount++;
+        }
+    }
+
+    if (entryCount > 0) {
+        return total / entryCount;
+    } else {
+        return 0;
+    }
+}
+
+let gas = calcGasAvg();
+
+if (entryCount === 0) {
+    confirm("No gas amount was entered.");
+} else {
+    confirm(username + "'s average gas bill is: " + gas.toFixed(2));
+
+    if (entryCount === 1) {
+        confirm(`You entered ${entryCount} gas total.`);
+    } else {
+        confirm(`You entered ${entryCount} gas totals.`);
+    }
+}
+</script>
+
+<body>
+</body>
+</html>
